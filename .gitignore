@@ -7,3 +7,6 @@ obj/
 
 # Mac
 .DS_Store
+
+# Base de datos de pruebas (SQLite)
+*.db

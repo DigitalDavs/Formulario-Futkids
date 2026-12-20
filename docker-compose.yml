@@ -1,6 +1,7 @@
 # Enciende todo en tu Mac con:  docker compose up --build
 #   Landing y formulario: http://localhost:8080
 #   Back (API):           http://localhost:5080/api/persons
+#   Base de datos:        127.0.0.1:5433 (TablePlus)
 services:
   db:
     image: postgres:16-alpine
@@ -8,6 +9,9 @@ services:
       POSTGRES_DB: formulario
       POSTGRES_USER: formulario
       POSTGRES_PASSWORD: formulario
+    ports:
+      # Para TablePlus: 127.0.0.1, puerto 5433 (el 5432 ya lo usa otro PostgreSQL de la Mac)
+      - "5433:5432"
     volumes:
       - datos_db:/var/lib/postgresql/data
     healthcheck:
