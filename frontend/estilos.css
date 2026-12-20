@@ -12,6 +12,35 @@ img { max-width:100%; display:block; }
 /* Portada */
 .portada { background:var(--azul); color:#fff; padding:28px 0 64px; }
 .portada .logo { width:110px; }
+.barra-superior { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+.enlace-inscripcion { color:var(--amarillo); border:2px solid var(--amarillo); border-radius:999px; padding:9px 18px;
+                      font-weight:700; font-size:16px; text-decoration:none; white-space:nowrap; }
+.enlace-inscripcion:hover { background:var(--amarillo); color:var(--azul); }
+.cierre .otra-opcion { margin:22px auto 0; font-size:16px; }
+.cierre .otra-opcion a { color:var(--amarillo); font-weight:700; }
+
+/* Página del formulario */
+.pagina-formulario { background:var(--fondo); min-height:100vh; }
+.pagina-formulario .portada { padding:24px 0; }
+.volver { color:#fff; text-decoration:none; font-weight:700; font-size:16px; }
+.volver:hover { color:var(--amarillo); }
+.caja-formulario { background:#fff; max-width:560px; margin:-8px auto 60px; border-radius:18px; padding:34px 30px;
+                   box-shadow:0 12px 40px rgba(11,27,43,.10); }
+.caja-formulario h1 { font-size:32px; text-align:center; margin:0 0 8px; }
+.caja-formulario .sub { margin-bottom:26px; font-size:17px; }
+.campo { margin-bottom:18px; }
+.campo label { display:block; font-weight:700; margin-bottom:6px; }
+.campo input, .campo select { width:100%; font:inherit; font-size:17px; padding:13px 14px; border:1.5px solid #d5dae1;
+                              border-radius:10px; background:#fff; color:var(--azul); }
+.campo input:focus, .campo select:focus { outline:none; border-color:var(--verde); box-shadow:0 0 0 3px rgba(31,166,74,.15); }
+.campo .error { display:none; color:#c62828; font-size:14px; margin-top:5px; }
+.campo.con-error input, .campo.con-error select { border-color:#c62828; }
+.campo.con-error .error { display:block; }
+.caja-formulario .boton { width:100%; justify-content:center; border:0; cursor:pointer; margin-top:6px; }
+.exito { display:none; text-align:center; }
+.exito .icono { font-size:54px; }
+.exito h2 { margin:8px 0; }
+.exito p { color:var(--gris); margin-bottom:22px; }
 .portada .grid { display:grid; grid-template-columns:1.1fr 1fr; gap:40px; align-items:center; margin-top:28px; }
 .etiqueta { color:var(--amarillo); font-weight:700; letter-spacing:.08em; font-size:14px; text-transform:uppercase; }
 h1 { font-size:46px; line-height:1.1; margin:12px 0 18px; }
@@ -88,5 +117,7 @@ footer { background:#071320; color:#8693a0; text-align:center; font-size:14px; p
   .tarjetas { max-width:420px; margin:0 auto; }
   .flotante { display:flex; }
   .lamina { flex-basis:82%; }
+  .enlace-inscripcion { font-size:14px; padding:7px 13px; }
+  .caja-formulario { margin:16px 14px 40px; padding:26px 20px; }
   .flecha { display:none; }
 }

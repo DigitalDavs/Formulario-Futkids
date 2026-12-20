@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inscripción · FUTKIDS</title>
+<meta name="description" content="Inscribe a tu hijo en FUTKIDS.">
+<link rel="icon" href="img/logo.png">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body class="pagina-formulario">
+
+<header class="portada">
+  <div class="contenedor">
+    <div class="barra-superior">
+      <a href="index.html"><img class="logo" src="img/logo.png" alt="FUTKIDS - Volver al inicio"></a>
+      <a class="volver" href="index.html">← Volver</a>
+    </div>
+  </div>
+</header>
+
+<main class="caja-formulario">
+  <form id="formulario" novalidate>
+    <h1>Inscríbete en FUTKIDS</h1>
+    <p class="sub">Llena estos 5 datos y te contactamos.</p>
+
+    <div class="campo">
+      <label for="nombre">Nombre</label>
+      <input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Ej: Juan Pérez" required minlength="3" maxlength="80">
+      <div class="error">Escribe el nombre completo (mínimo 3 letras).</div>
+    </div>
+
+    <div class="campo">
+      <label for="edad">Edad</label>
+      <input id="edad" name="edad" type="number" inputmode="numeric" placeholder="Ej: 9" required min="3" max="99">
+      <div class="error">Escribe una edad válida, solo números.</div>
+    </div>
+
+    <div class="campo">
+      <label for="telefono">Teléfono</label>
+      <input id="telefono" name="telefono" type="tel" inputmode="numeric" autocomplete="tel" placeholder="Ej: 3001234567" required pattern="[0-9]{10}" maxlength="10">
+      <div class="error">El teléfono debe tener 10 números, sin espacios.</div>
+    </div>
+
+    <div class="campo">
+      <label for="equipo">Nombre del equipo</label>
+      <input id="equipo" name="equipo" type="text" placeholder="Ej: Club Deportivo Los Cracks" required minlength="2" maxlength="80">
+      <div class="error">Escribe el nombre del equipo.</div>
+    </div>
+
+    <div class="campo">
+      <label for="sexo">Sexo</label>
+      <select id="sexo" name="sexo" required>
+        <option value="">Selecciona una opción</option>
+        <option value="Masculino">Masculino</option>
+        <option value="Femenino">Femenino</option>
+      </select>
+      <div class="error">Selecciona una opción.</div>
+    </div>
+
+    <button class="boton" type="submit">Enviar</button>
+  </form>
+
+  <div class="exito" id="exito">
+    <div class="icono">✅</div>
+    <h2>¡Datos enviados!</h2>
+    <p>Gracias por inscribirte. Pronto te contactamos.</p>
+    <a class="boton" href="index.html">Volver al inicio</a>
+  </div>
+</main>
+
+<script src="formulario.js"></script>
+</body>
+</html>
