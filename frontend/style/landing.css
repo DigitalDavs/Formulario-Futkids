@@ -1,0 +1,81 @@
+/* ===== Estilos solo de la landing (index.html) ===== */
+
+/* Enlace al formulario */
+.enlace-inscripcion { color:var(--amarillo); border:2px solid var(--amarillo); border-radius:999px; padding:9px 18px;
+                      font-weight:700; font-size:16px; text-decoration:none; white-space:nowrap; }
+.enlace-inscripcion:hover { background:var(--amarillo); color:var(--azul); }
+
+/* Portada */
+.portada .grid { display:grid; grid-template-columns:1.1fr 1fr; gap:40px; align-items:center; margin-top:28px; }
+.etiqueta { color:var(--amarillo); font-weight:700; letter-spacing:.08em; font-size:14px; text-transform:uppercase; }
+.portada p { color:#c9d2dc; font-size:19px; margin-bottom:28px; }
+.portada .nota { font-size:14px; color:#9aa6b2; margin-top:14px; }
+.libros-portada { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+.libros-portada img { border-radius:10px; box-shadow:0 10px 30px rgba(0,0,0,.35); }
+
+section { padding:64px 0; }
+
+/* Libros */
+.tarjetas { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.tarjeta { background:var(--fondo); border-radius:16px; overflow:hidden; }
+.tarjeta .texto { padding:20px; }
+.tarjeta h3 { font-size:20px; margin-bottom:6px; }
+.tarjeta p { color:var(--gris); font-size:16px; }
+
+/* Carrusel: el pack por dentro */
+.por-dentro { background:var(--azul); color:#fff; }
+.por-dentro .sub { color:#c9d2dc; }
+.carrusel { position:relative; }
+.pista { display:flex; gap:20px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth;
+         padding:4px 4px 12px; scrollbar-width:none; }
+.pista::-webkit-scrollbar { display:none; }
+.lamina { flex:0 0 calc((100% - 40px) / 3); scroll-snap-align:start; margin:0; }
+.lamina img { border-radius:14px; box-shadow:0 10px 30px rgba(0,0,0,.35); width:100%; aspect-ratio:1122/1402; object-fit:cover; }
+.lamina figcaption { margin-top:10px; font-size:15px; color:#c9d2dc; text-align:center; }
+.flecha { position:absolute; top:42%; transform:translateY(-50%); z-index:2; width:46px; height:46px; border-radius:50%;
+          border:0; background:var(--amarillo); color:var(--azul); font-size:30px; line-height:1; cursor:pointer;
+          box-shadow:0 4px 14px rgba(0,0,0,.3); }
+.flecha.anterior { left:-18px; }
+.flecha.siguiente { right:-18px; }
+.flecha:disabled { opacity:.35; cursor:default; }
+.puntos { display:flex; justify-content:center; gap:8px; margin:18px 0 30px; }
+.puntos button { width:10px; height:10px; border-radius:50%; border:0; padding:0; background:#3a4b5d; cursor:pointer; }
+.puntos button.activo { background:var(--amarillo); width:26px; border-radius:999px; }
+.centrado { text-align:center; }
+
+/* Cómo funciona */
+.fondo-gris { background:var(--fondo); }
+.pasos { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.paso { background:#fff; border-radius:16px; padding:26px; }
+.numero { width:40px; height:40px; border-radius:50%; background:var(--amarillo); color:var(--azul); font-weight:800;
+          display:flex; align-items:center; justify-content:center; margin-bottom:14px; }
+.paso h3 { font-size:19px; margin-bottom:6px; }
+.paso p { color:var(--gris); }
+
+/* Regalos */
+.regalos { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; max-width:720px; margin:0 auto; }
+
+/* Para quién */
+.lista { max-width:640px; margin:0 auto; list-style:none; }
+.lista li { padding:14px 0 14px 36px; border-bottom:1px solid #e6e9ee; position:relative; font-size:18px; }
+.lista li::before { content:"✓"; position:absolute; left:4px; color:var(--verde); font-weight:800; }
+
+/* Cierre */
+.cierre { background:var(--azul); color:#fff; text-align:center; }
+.cierre p { color:#c9d2dc; font-size:18px; max-width:560px; margin:0 auto 28px; }
+.cierre .otra-opcion { margin:22px auto 0; font-size:16px; }
+.cierre .otra-opcion a { color:var(--amarillo); font-weight:700; }
+
+/* Botón flotante de WhatsApp en celular */
+.flotante { position:fixed; right:16px; bottom:16px; width:58px; height:58px; border-radius:50%; background:var(--verde);
+            display:none; align-items:center; justify-content:center; box-shadow:0 6px 20px rgba(0,0,0,.25); }
+.flotante svg { width:30px; height:30px; fill:#fff; }
+
+@media (max-width:820px) {
+  .portada .grid, .tarjetas, .pasos { grid-template-columns:1fr; }
+  .tarjetas { max-width:420px; margin:0 auto; }
+  .flotante { display:flex; }
+  .lamina { flex-basis:82%; }
+  .flecha { display:none; }
+  .enlace-inscripcion { font-size:14px; padding:7px 13px; }
+}

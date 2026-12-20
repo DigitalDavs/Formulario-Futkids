@@ -1,0 +1,33 @@
+# Render crea los 3 servicios con este archivo (New > Blueprint).
+services:
+  # Contenedor del BACK (C# .NET)
+  - type: web
+    name: formulario-back
+    runtime: docker
+    plan: free
+    dockerContext: ./backend
+    dockerfilePath: ./backend/Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: formulario-db
+          property: connectionString
+
+  # Contenedor del FRONT (Nginx con la landing y el formulario)
+  - type: web
+    name: formulario-front
+    runtime: docker
+    plan: free
+    dockerContext: ./frontend
+    dockerfilePath: ./frontend/Dockerfile
+    envVars:
+      # Dirección pública del back. Si Render le asigna otro nombre, cámbiala aquí o en su panel.
+      - key: BACKEND_URL
+        value: https://formulario-back.onrender.com
+
+databases:
+  - name: formulario-db
+    plan: free
+    databaseName: formulario
+    user: formulario

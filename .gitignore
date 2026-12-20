@@ -1,0 +1,9 @@
+# .NET
+bin/
+obj/
+
+# Claves y configuraciones locales
+.env
+
+# Mac
+.DS_Store

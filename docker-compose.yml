@@ -1,0 +1,39 @@
+# Enciende todo en tu Mac con:  docker compose up --build
+#   Landing y formulario: http://localhost:8080
+#   Back (API):           http://localhost:5080/api/persons
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: formulario
+      POSTGRES_USER: formulario
+      POSTGRES_PASSWORD: formulario
+    volumes:
+      - datos_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U formulario -d formulario"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    environment:
+      ConnectionStrings__Default: "Host=db;Port=5432;Database=formulario;Username=formulario;Password=formulario"
+    ports:
+      - "5080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    environment:
+      PORT: "80"
+      BACKEND_URL: "http://backend:8080"
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  datos_db:

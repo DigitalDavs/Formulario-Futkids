@@ -1,11 +1,14 @@
 // Formulario de inscripción FUTKIDS.
-// Por ahora solo revisa los datos y muestra "¡Datos enviados!".
-// Cuando exista el back, aquí se enviarán los datos para guardarlos.
+// Revisa los datos y los envía al back (/api/persons), que los guarda en la base de datos.
+// Nginx (contenedor del front) pasa todo lo que empieza por /api/ al contenedor del back.
+const URL_API = "/api/persons";
 
 document.addEventListener("DOMContentLoaded", function () {
   const formulario = document.getElementById("formulario");
   const exito = document.getElementById("exito");
   const telefono = document.getElementById("telefono");
+  const boton = formulario.querySelector("[type=submit]");
+  const aviso = document.getElementById("aviso-envio");
 
   // El teléfono solo acepta números.
   telefono.addEventListener("input", function () {
@@ -19,7 +22,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  formulario.addEventListener("submit", function (evento) {
+  formulario.addEventListener("submit", async function (evento) {
     evento.preventDefault();
 
     let primerError = null;
@@ -42,9 +45,26 @@ document.addEventListener("DOMContentLoaded", function () {
       equipo: formulario.equipo.value,
       sexo: formulario.sexo.value
     };
-    console.log("Datos listos para enviar al back:", datos);
+    aviso.style.display = "none";
+    boton.disabled = true;
+    boton.textContent = "Enviando…";
 
-    formulario.style.display = "none";
-    exito.style.display = "block";
+    try {
+      const respuesta = await fetch(URL_API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(datos)
+      });
+      if (!respuesta.ok) throw new Error("El back respondió " + respuesta.status);
+
+      formulario.style.display = "none";
+      exito.style.display = "block";
+    } catch (error) {
+      console.error("No se pudo guardar:", error);
+      aviso.style.display = "block";
+    } finally {
+      boton.disabled = false;
+      boton.textContent = "Enviar";
+    }
   });
 });
