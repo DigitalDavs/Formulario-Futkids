@@ -128,6 +128,21 @@
   </form>
 </dialog>
 
+<!-- Ventana para confirmar el borrado -->
+<dialog class="ventana-editar ventana-borrar" id="ventana-borrar" aria-labelledby="titulo-borrar">
+  <div class="contenido-borrar">
+    <div class="icono-borrar">🗑️</div>
+    <h2 id="titulo-borrar">¿Borrar esta inscripción?</h2>
+    <p>Vas a borrar a <strong id="borrar-nombre"></strong> <span id="borrar-detalle"></span>.</p>
+    <p class="advertencia-borrar">Esta acción no se puede deshacer.</p>
+    <p class="aviso-editar" id="aviso-borrar" role="alert"></p>
+    <div class="botones-ventana">
+      <button type="button" class="boton-cancelar" id="cancelar-borrar">Cancelar</button>
+      <button type="button" class="boton-borrar-confirmar" id="confirmar-borrar">Sí, borrar</button>
+    </div>
+  </div>
+</dialog>
+
 <div class="mensaje-flotante" id="mensaje-flotante" role="status"></div>
 
 <script src="../js/registros.js"></script>

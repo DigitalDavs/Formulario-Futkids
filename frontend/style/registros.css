@@ -33,16 +33,16 @@
 .boton-actualizar:disabled { opacity:.6; cursor:wait; }
 
 .tabla-scroll { overflow-x:auto; }
-.tabla-registros { width:100%; border-collapse:collapse; font-size:16px; min-width:860px; }
+.tabla-registros { width:100%; border-collapse:collapse; font-size:16px; min-width:900px; }
 .tabla-registros thead th { background:var(--azul); color:#fff; text-align:left; font-size:13px; letter-spacing:.06em;
-                            text-transform:uppercase; padding:14px 16px; position:sticky; top:0; }
+                            text-transform:uppercase; padding:14px 12px; position:sticky; top:0; }
 .tabla-registros thead th:first-child { color:var(--amarillo); }
-.tabla-registros td { padding:14px 16px; border-bottom:1px solid #eef0f3; }
+.tabla-registros td { padding:14px 12px; border-bottom:1px solid #eef0f3; }
 .tabla-registros tbody tr:nth-child(even) { background:#fafbfc; }
 .tabla-registros tbody tr:hover { background:#fff8db; }
 .tabla-registros .col-id { color:var(--gris); font-weight:700; }
 .tabla-registros .col-nombre { font-weight:700; }
-.tabla-registros .col-fecha { color:var(--gris); font-size:14px; white-space:nowrap; }
+.tabla-registros .col-fecha { color:var(--gris); font-size:13px; min-width:120px; }
 
 /* Insignias */
 .insignia { display:inline-block; padding:4px 12px; border-radius:999px; font-size:13px; font-weight:700; white-space:nowrap; }
@@ -60,6 +60,25 @@
 .boton-editar:hover { background:var(--amarillo); color:var(--azul); }
 .fila-actualizada { animation:brillo 2s ease; }
 @keyframes brillo { 0%,40% { background:#d9f5e1; } 100% { background:transparent; } }
+
+.acciones-fila { display:flex; gap:8px; }
+.boton-borrar { font:inherit; font-size:14px; font-weight:700; background:#fdecec; color:#c62828; border:1.5px solid #ef9a9a;
+                border-radius:999px; padding:6px 14px; cursor:pointer; white-space:nowrap; }
+.boton-borrar:hover { background:#c62828; color:#fff; border-color:#c62828; }
+.fila-borrandose { opacity:0; transform:translateX(30px); transition:.35s; }
+
+/* Ventana de confirmación de borrado */
+.ventana-borrar { width:min(420px, 92vw); }
+.contenido-borrar { padding:28px 24px 22px; text-align:center; }
+.icono-borrar { width:64px; height:64px; margin:0 auto 12px; border-radius:50%; background:#fdecec; display:grid; place-items:center; font-size:30px; }
+.contenido-borrar h2 { font-size:22px; color:var(--azul); margin:0 0 10px; }
+.contenido-borrar p { color:var(--gris); margin:0 0 8px; }
+.contenido-borrar strong { color:var(--azul); }
+.advertencia-borrar { color:#c62828 !important; font-weight:700; font-size:14px; margin-bottom:18px !important; }
+.contenido-borrar .botones-ventana { justify-content:center; }
+.boton-borrar-confirmar { font:inherit; font-weight:700; font-size:15px; border-radius:10px; padding:12px 20px; cursor:pointer; border:0; background:#c62828; color:#fff; }
+.boton-borrar-confirmar:hover { background:#a31f1f; }
+.boton-borrar-confirmar:disabled { opacity:.6; cursor:wait; }
 
 /* Ventana de edición */
 .ventana-editar { margin:auto; border:0; border-radius:18px; padding:0; width:min(520px, 92vw); box-shadow:0 24px 60px rgba(11,27,43,.35); }

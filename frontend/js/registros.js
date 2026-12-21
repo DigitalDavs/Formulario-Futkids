@@ -1,6 +1,6 @@
 // Página de inscritos FUTKIDS.
 // Pide al back (/api/persons) las inscripciones guardadas, las muestra en la tabla
-// y permite editarlas (PUT /api/persons/{id}).
+// y permite editarlas (PUT /api/persons/{id}) y borrarlas (DELETE /api/persons/{id}).
 const URL_API = "/api/persons";
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -47,7 +47,10 @@ document.addEventListener("DOMContentLoaded", function () {
         "<td><span class='insignia insignia-equipo'>⚽ " + seguro(p.equipo) + "</span></td>" +
         "<td><span class='insignia " + claseSexo + "'>" + seguro(p.sexo) + "</span></td>" +
         "<td class='col-fecha'>" + seguro(fecha) + "</td>" +
-        "<td><button type='button' class='boton-editar' data-id='" + seguro(p.id) + "'>✏️ Editar</button></td>" +
+        "<td><div class='acciones-fila'>" +
+          "<button type='button' class='boton-editar' data-id='" + seguro(p.id) + "'>✏️ Editar</button>" +
+          "<button type='button' class='boton-borrar' data-id='" + seguro(p.id) + "'>🗑️ Borrar</button>" +
+        "</div></td>" +
         "</tr>";
     }).join("");
 
@@ -128,6 +131,8 @@ document.addEventListener("DOMContentLoaded", function () {
   cuerpo.addEventListener("click", function (e) {
     const boton = e.target.closest(".boton-editar");
     if (boton) abrirEdicion(boton.dataset.id);
+    const botonBorrar = e.target.closest(".boton-borrar");
+    if (botonBorrar) abrirBorrado(botonBorrar.dataset.id);
   });
   document.getElementById("cerrar-editar").addEventListener("click", cerrarEdicion);
   document.getElementById("cancelar-editar").addEventListener("click", cerrarEdicion);
@@ -178,6 +183,55 @@ document.addEventListener("DOMContentLoaded", function () {
     } finally {
       botonGuardar.disabled = false;
       botonGuardar.textContent = "Guardar cambios";
+    }
+  });
+
+  // ===== Borrar una inscripción =====
+  const ventanaBorrar = document.getElementById("ventana-borrar");
+  const avisoBorrar = document.getElementById("aviso-borrar");
+  const botonConfirmar = document.getElementById("confirmar-borrar");
+  let idBorrando = null;
+
+  function abrirBorrado(id) {
+    const persona = registros.find(p => String(p.id) === String(id));
+    if (!persona) return;
+    idBorrando = persona.id;
+    document.getElementById("borrar-nombre").textContent = persona.nombre;
+    document.getElementById("borrar-detalle").textContent = "(#" + persona.id + ", equipo " + persona.equipo + ")";
+    avisoBorrar.textContent = "";
+    ventanaBorrar.showModal();
+    document.getElementById("cancelar-borrar").focus();
+  }
+
+  function cerrarBorrado() { ventanaBorrar.close(); idBorrando = null; }
+
+  document.getElementById("cancelar-borrar").addEventListener("click", cerrarBorrado);
+
+  botonConfirmar.addEventListener("click", async function () {
+    const persona = registros.find(p => p.id === idBorrando);
+    if (!persona) return cerrarBorrado();
+    botonConfirmar.disabled = true;
+    botonConfirmar.textContent = "Borrando…";
+    avisoBorrar.textContent = "";
+    try {
+      const respuesta = await fetch(URL_API + "/" + persona.id, { method: "DELETE" });
+      // 404 = ya no existía: igual se quita de la tabla.
+      if (!respuesta.ok && respuesta.status !== 404) throw new Error("El back respondió " + respuesta.status);
+      cerrarBorrado();
+      const fila = cuerpo.querySelector("tr[data-id='" + persona.id + "']");
+      if (fila) fila.classList.add("fila-borrandose");
+      setTimeout(function () {
+        registros = registros.filter(p => p.id !== persona.id);
+        mostrarResumen(registros);
+        filtrar();
+      }, 350);
+      mostrarMensaje("🗑️ Inscripción de " + persona.nombre + " borrada");
+    } catch (error) {
+      console.error("No se pudo borrar:", error);
+      avisoBorrar.textContent = "No pudimos borrar la inscripción. Inténtalo de nuevo.";
+    } finally {
+      botonConfirmar.disabled = false;
+      botonConfirmar.textContent = "Sí, borrar";
     }
   });
 

@@ -9,6 +9,7 @@ namespace Backend.Controllers;
 //   POST /api/persons  -> guarda una inscripción
 //   GET  /api/persons  -> lista las inscripciones (la más reciente primero)
 //   PUT  /api/persons/5 -> actualiza los datos de una inscripción
+//   DELETE /api/persons/5 -> borra una inscripción
 [ApiController]
 [Route("api/persons")]
 public class PersonController : ControllerBase
@@ -71,5 +72,16 @@ public class PersonController : ControllerBase
 
         await _db.SaveChangesAsync();
         return Ok(persona);
+    }
+
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var persona = await _db.Persons.FindAsync(id);
+        if (persona is null) return NotFound();
+
+        _db.Persons.Remove(persona);
+        await _db.SaveChangesAsync();
+        return NoContent();
     }
 }
