@@ -69,6 +69,7 @@
             <th>Equipo</th>
             <th>Sexo</th>
             <th>Fecha de inscripción</th>
+            <th>Acciones</th>
           </tr>
         </thead>
         <tbody id="cuerpo-tabla"></tbody>
@@ -83,6 +84,51 @@
 <footer>
   FUTKIDS · Entrenamiento de fútbol para niños · Crack en Casa
 </footer>
+
+<!-- Ventana para editar una inscripción -->
+<dialog class="ventana-editar" id="ventana-editar" aria-labelledby="titulo-editar">
+  <form id="form-editar" novalidate>
+    <div class="cabeza-ventana">
+      <h2 id="titulo-editar">✏️ Editar inscripción <span id="editar-id"></span></h2>
+      <button type="button" class="cerrar-ventana" id="cerrar-editar" aria-label="Cerrar">✕</button>
+    </div>
+
+    <label class="campo-editar">Nombre del niño o niña
+      <input type="text" name="nombre" required minlength="3" maxlength="80">
+      <small>Escribe entre 3 y 80 letras.</small>
+    </label>
+    <div class="fila-editar">
+      <label class="campo-editar">Edad
+        <input type="number" name="edad" required min="3" max="99">
+        <small>Entre 3 y 99.</small>
+      </label>
+      <label class="campo-editar">Sexo
+        <select name="sexo" required>
+          <option value="Masculino">Masculino</option>
+          <option value="Femenino">Femenino</option>
+        </select>
+        <small>Elige una opción.</small>
+      </label>
+    </div>
+    <label class="campo-editar">Teléfono
+      <input type="tel" name="telefono" required pattern="[0-9]{10}" maxlength="10" inputmode="numeric">
+      <small>Debe tener 10 números.</small>
+    </label>
+    <label class="campo-editar">Nombre del equipo
+      <input type="text" name="equipo" required minlength="2" maxlength="80">
+      <small>Escribe entre 2 y 80 letras.</small>
+    </label>
+
+    <p class="aviso-editar" id="aviso-editar" role="alert"></p>
+
+    <div class="botones-ventana">
+      <button type="button" class="boton-cancelar" id="cancelar-editar">Cancelar</button>
+      <button type="submit" class="boton-guardar" id="guardar-editar">Guardar cambios</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="mensaje-flotante" id="mensaje-flotante" role="status"></div>
 
 <script src="../js/registros.js"></script>
 </body>

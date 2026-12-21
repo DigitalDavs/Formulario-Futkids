@@ -8,6 +8,7 @@ namespace Backend.Controllers;
 // API del formulario:
 //   POST /api/persons  -> guarda una inscripción
 //   GET  /api/persons  -> lista las inscripciones (la más reciente primero)
+//   PUT  /api/persons/5 -> actualiza los datos de una inscripción
 [ApiController]
 [Route("api/persons")]
 public class PersonController : ControllerBase
@@ -53,5 +54,22 @@ public class PersonController : ControllerBase
         await _db.SaveChangesAsync();
 
         return CreatedAtAction(nameof(GetById), new { id = persona.Id }, persona);
+    }
+
+    [HttpPut("{id:int}")]
+    public async Task<ActionResult<Person>> Update(int id, Person datos)
+    {
+        // Solo cambian los 5 datos del formulario; el id y la fecha de inscripción se conservan.
+        var persona = await _db.Persons.FindAsync(id);
+        if (persona is null) return NotFound();
+
+        persona.Nombre = datos.Nombre.Trim();
+        persona.Edad = datos.Edad;
+        persona.Telefono = datos.Telefono.Trim();
+        persona.Equipo = datos.Equipo.Trim();
+        persona.Sexo = datos.Sexo;
+
+        await _db.SaveChangesAsync();
+        return Ok(persona);
     }
 }

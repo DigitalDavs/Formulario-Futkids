@@ -1,5 +1,6 @@
 // Página de inscritos FUTKIDS.
-// Pide al back (/api/persons) las inscripciones guardadas y las muestra en la tabla.
+// Pide al back (/api/persons) las inscripciones guardadas, las muestra en la tabla
+// y permite editarlas (PUT /api/persons/{id}).
 const URL_API = "/api/persons";
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -38,7 +39,7 @@ document.addEventListener("DOMContentLoaded", function () {
     cuerpo.innerHTML = lista.map(function (p) {
       const claseSexo = p.sexo === "Femenino" ? "insignia-femenino" : "insignia-masculino";
       const fecha = p.fechaRegistro ? formatoFecha.format(new Date(p.fechaRegistro)) : "";
-      return "<tr>" +
+      return "<tr data-id='" + seguro(p.id) + "'>" +
         "<td class='col-id'>" + seguro(p.id) + "</td>" +
         "<td class='col-nombre'>" + seguro(p.nombre) + "</td>" +
         "<td><span class='insignia insignia-edad'>" + seguro(p.edad) + " años</span></td>" +
@@ -46,6 +47,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "<td><span class='insignia insignia-equipo'>⚽ " + seguro(p.equipo) + "</span></td>" +
         "<td><span class='insignia " + claseSexo + "'>" + seguro(p.sexo) + "</span></td>" +
         "<td class='col-fecha'>" + seguro(fecha) + "</td>" +
+        "<td><button type='button' class='boton-editar' data-id='" + seguro(p.id) + "'>✏️ Editar</button></td>" +
         "</tr>";
     }).join("");
 
@@ -90,6 +92,94 @@ document.addEventListener("DOMContentLoaded", function () {
       botonActualizar.disabled = false;
     }
   }
+
+  // ===== Editar una inscripción =====
+  const ventana = document.getElementById("ventana-editar");
+  const formEditar = document.getElementById("form-editar");
+  const avisoEditar = document.getElementById("aviso-editar");
+  const botonGuardar = document.getElementById("guardar-editar");
+  const mensaje = document.getElementById("mensaje-flotante");
+  let idEditando = null;
+
+  function mostrarMensaje(texto) {
+    mensaje.textContent = texto;
+    mensaje.classList.add("visible");
+    setTimeout(() => mensaje.classList.remove("visible"), 3000);
+  }
+
+  function abrirEdicion(id) {
+    const persona = registros.find(p => String(p.id) === String(id));
+    if (!persona) return;
+    idEditando = persona.id;
+    document.getElementById("editar-id").textContent = "#" + persona.id;
+    formEditar.nombre.value = persona.nombre;
+    formEditar.edad.value = persona.edad;
+    formEditar.telefono.value = persona.telefono;
+    formEditar.equipo.value = persona.equipo;
+    formEditar.sexo.value = persona.sexo;
+    formEditar.querySelectorAll(".con-error").forEach(c => c.classList.remove("con-error"));
+    avisoEditar.textContent = "";
+    ventana.showModal();
+    formEditar.nombre.focus();
+  }
+
+  function cerrarEdicion() { ventana.close(); idEditando = null; }
+
+  cuerpo.addEventListener("click", function (e) {
+    const boton = e.target.closest(".boton-editar");
+    if (boton) abrirEdicion(boton.dataset.id);
+  });
+  document.getElementById("cerrar-editar").addEventListener("click", cerrarEdicion);
+  document.getElementById("cancelar-editar").addEventListener("click", cerrarEdicion);
+  formEditar.telefono.addEventListener("input", function () {
+    this.value = this.value.replace(/\D/g, "").slice(0, 10);
+  });
+
+  formEditar.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    let valido = true;
+    formEditar.querySelectorAll("input, select").forEach(function (campo) {
+      const etiqueta = campo.closest(".campo-editar");
+      const ok = campo.value.trim() !== "" && campo.checkValidity();
+      etiqueta.classList.toggle("con-error", !ok);
+      if (!ok) valido = false;
+    });
+    if (!valido) return;
+
+    const datos = {
+      nombre: formEditar.nombre.value.trim(),
+      edad: Number(formEditar.edad.value),
+      telefono: formEditar.telefono.value.trim(),
+      equipo: formEditar.equipo.value.trim(),
+      sexo: formEditar.sexo.value
+    };
+
+    botonGuardar.disabled = true;
+    botonGuardar.textContent = "Guardando…";
+    avisoEditar.textContent = "";
+    try {
+      const respuesta = await fetch(URL_API + "/" + idEditando, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(datos)
+      });
+      if (!respuesta.ok) throw new Error("El back respondió " + respuesta.status);
+      const actualizada = await respuesta.json();
+      registros = registros.map(p => p.id === actualizada.id ? actualizada : p);
+      mostrarResumen(registros);
+      filtrar();
+      const fila = cuerpo.querySelector("tr[data-id='" + actualizada.id + "']");
+      if (fila) fila.classList.add("fila-actualizada");
+      cerrarEdicion();
+      mostrarMensaje("✅ Datos de " + actualizada.nombre + " actualizados");
+    } catch (error) {
+      console.error("No se pudo actualizar:", error);
+      avisoEditar.textContent = "No pudimos guardar los cambios. Revisa los datos e inténtalo de nuevo.";
+    } finally {
+      botonGuardar.disabled = false;
+      botonGuardar.textContent = "Guardar cambios";
+    }
+  });
 
   buscar.addEventListener("input", filtrar);
   botonActualizar.addEventListener("click", cargar);
