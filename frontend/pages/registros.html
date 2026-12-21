@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inscritos · FUTKIDS</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/images/logo.png">
+<link rel="stylesheet" href="../style/styles.css">
+<link rel="stylesheet" href="../style/registros.css">
+</head>
+<body class="pagina-registros">
+
+<header class="portada">
+  <div class="contenedor">
+    <div class="barra-superior">
+      <a href="../index.html"><img class="logo" src="../assets/images/logo.png" alt="FUTKIDS - Volver al inicio"></a>
+      <a class="volver" href="../index.html">← Volver</a>
+    </div>
+    <div class="encabezado-registros">
+      <div class="etiqueta">Panel de inscripciones</div>
+      <h1>Inscritos en <span>FUTKIDS</span></h1>
+      <p>Todas las inscripciones guardadas desde el formulario, de la más reciente a la más antigua.</p>
+    </div>
+  </div>
+</header>
+
+<main class="contenedor contenido-registros">
+
+  <!-- Resumen -->
+  <section class="resumen" aria-label="Resumen">
+    <div class="tarjeta-dato">
+      <span class="icono">👥</span>
+      <span class="numero-dato" id="total">–</span>
+      <span class="titulo-dato">Inscritos</span>
+    </div>
+    <div class="tarjeta-dato">
+      <span class="icono">⚽</span>
+      <span class="numero-dato" id="equipos">–</span>
+      <span class="titulo-dato">Equipos</span>
+    </div>
+    <div class="tarjeta-dato">
+      <span class="icono">🎂</span>
+      <span class="numero-dato" id="edad-promedio">–</span>
+      <span class="titulo-dato">Edad promedio</span>
+    </div>
+    <div class="tarjeta-dato">
+      <span class="icono">👦👧</span>
+      <span class="numero-dato" id="sexos">–</span>
+      <span class="titulo-dato">Masculino / Femenino</span>
+    </div>
+  </section>
+
+  <!-- Tabla -->
+  <section class="caja-tabla">
+    <div class="barra-tabla">
+      <input type="search" id="buscar" placeholder="🔍 Buscar por nombre, equipo o teléfono" aria-label="Buscar">
+      <button class="boton-actualizar" id="actualizar" type="button">↻ Actualizar</button>
+    </div>
+
+    <div class="tabla-scroll">
+      <table class="tabla-registros">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Nombre</th>
+            <th>Edad</th>
+            <th>Teléfono</th>
+            <th>Equipo</th>
+            <th>Sexo</th>
+            <th>Fecha de inscripción</th>
+          </tr>
+        </thead>
+        <tbody id="cuerpo-tabla"></tbody>
+      </table>
+    </div>
+
+    <p class="estado" id="estado">Cargando inscripciones…</p>
+  </section>
+
+</main>
+
+<footer>
+  FUTKIDS · Entrenamiento de fútbol para niños · Crack en Casa
+</footer>
+
+<script src="../js/registros.js"></script>
+</body>
+</html>
